@@ -11,13 +11,19 @@ mkdir -p "$package_dir" "$consumer_dir"
 pack_manifest="$smoke_root/pack-manifest.json"
 rm -rf dist
 npm pack --json --pack-destination "$package_dir" >"$pack_manifest"
-node --input-type=module - "$pack_manifest" <<'NODE'
+node --input-type=module - "$pack_manifest" package.json <<'NODE'
   import assert from "node:assert/strict";
   import { readFile } from "node:fs/promises";
 
-  const [manifestPath] = process.argv.slice(2);
+  const [manifestPath, packagePath] = process.argv.slice(2);
   const [{ files }] = JSON.parse(await readFile(manifestPath, "utf8"));
   const paths = files.map(({ path }) => path);
+  const manifest = JSON.parse(await readFile(packagePath, "utf8"));
+  const declaredBin = manifest.bin["skill-permission-matrix"];
+  const declaredImport = manifest.exports["."];
+  for (const required of [declaredBin.slice(2), declaredImport.slice(2)]) {
+    assert(paths.includes(required), `package must contain declared target ${required}`);
+  }
   for (const required of ["dist/src/cli.js", "dist/src/cli.d.ts", "dist/src/index.js", "dist/src/index.d.ts"]) {
     assert(paths.includes(required), `package must contain ${required}`);
   }

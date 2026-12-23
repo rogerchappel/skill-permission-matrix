@@ -141,6 +141,18 @@ Run \`npm\` tests against \`fixture.yaml\`.
     assert.ok(row.warnings.includes("live-action language without approval requirement"));
   });
 
+  it("warns when approval covers only one kind in each multi-kind OR alternative", async () => {
+    const root = await mkdtemp(join(tmpdir(), "permission-matrix-multikind-or-"));
+    try {
+      await writeFile(join(root, "SKILL.md"), "# Mixed alternatives\n\nMay publish and delete drafts or deploy and update services.\n\n## Side-effect Boundaries\n\nPublishing and deploying require explicit approval.\n");
+      const result = await scanSkills(root);
+      const [row] = result.rows;
+      assert.ok(row.warnings.includes("live-action language without approval requirement"));
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it("accepts coordinated live actions when every kind is approved", async () => {
     const result = await scanSkills(join(actionScopeRoot, "coordinated-fully-approved"));
     const [row] = result.rows;

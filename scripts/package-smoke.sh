@@ -54,7 +54,7 @@ NODE
   node --input-type=module -e '
     import assert from "node:assert/strict";
     const library = await import("skill-permission-matrix");
-    const expectedExports = ["loadConfig", "renderJson", "renderMarkdown", "scanSkills"];
+    const expectedExports = ["loadConfig", "renderJson", "renderMarkdown", "renderSarif", "scanSkills"];
     assert.deepEqual(Object.keys(library).sort(), expectedExports);
     for (const name of expectedExports) assert.equal(typeof library[name], "function", `${name} must be a function`);
   '

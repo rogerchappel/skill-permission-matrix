@@ -12,6 +12,6 @@
 
 ## Later
 
-- Add SARIF output for code-review systems.
+- Add SARIF output for code-review systems. (Completed: `--format sarif` emits SARIF 2.1.0 warnings.)
 - Support policy profiles shared across organizations.
 - Add richer section-aware extraction for custom skill templates.

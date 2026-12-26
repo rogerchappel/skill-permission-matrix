@@ -141,3 +141,15 @@ Run \`npm\` tests.
     }
   });
 });
+
+describe("SARIF output", () => {
+  it("maps fixture-backed warnings to SARIF 2.1.0 results and skill paths", async () => {
+    const { stdout } = await run("node", ["dist/src/cli.js", "scan", "fixtures/skills", "--format", "sarif"]);
+    const report = JSON.parse(stdout);
+    assert.equal(report.version, "2.1.0");
+    assert.equal(report.runs[0].tool.driver.name, "skill-permission-matrix");
+    assert.ok(report.runs[0].results.length > 0);
+    assert.ok(report.runs[0].results.every((result: { ruleId: string; locations: { physicalLocation: { artifactLocation: { uri: string } } }[] }) =>
+      /^SPM\d{3}$/.test(result.ruleId) && result.locations[0].physicalLocation.artifactLocation.uri.endsWith("SKILL.md")));
+  });
+});

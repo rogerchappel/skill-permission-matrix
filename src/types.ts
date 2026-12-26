@@ -1,4 +1,4 @@
-export type OutputFormat = "markdown" | "json";
+export type OutputFormat = "markdown" | "json" | "sarif";
 
 export interface MatrixConfig {
   allowedTools: string[];

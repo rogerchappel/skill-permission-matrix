@@ -40,10 +40,12 @@ JSON output is available for release evidence or downstream checks:
 node dist/src/cli.js scan fixtures/skills --format json --config fixtures/skill-permission-matrix.json
 ```
 
+SARIF 2.1.0 output is available for code-review integrations with `--format sarif`; each scanner warning is emitted as a warning result with the skill file path.
+
 ## CLI
 
 ```bash
-skill-permission-matrix scan <dir> [--format markdown|json] [--config file] [--out file]
+skill-permission-matrix scan <dir> [--format markdown|json|sarif] [--config file] [--out file]
 ```
 
 Invalid invocations (including unknown options, missing option values, and repeated

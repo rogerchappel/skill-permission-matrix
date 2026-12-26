@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { writeFile } from "node:fs/promises";
 
-import { loadConfig, renderJson, renderMarkdown, scanSkills } from "./index.js";
+import { loadConfig, renderJson, renderMarkdown, renderSarif, scanSkills } from "./index.js";
 import type { OutputFormat } from "./types.js";
 
 interface CliArgs {
@@ -27,7 +27,7 @@ async function main(): Promise<void> {
   }
   const config = await loadConfig(args.config);
   const result = await scanSkills(args.dir, { config });
-  const output = args.format === "json" ? renderJson(result) : renderMarkdown(result);
+  const output = args.format === "json" ? renderJson(result) : args.format === "sarif" ? renderSarif(result) : renderMarkdown(result);
   if (args.out) {
     await writeFile(args.out, output);
   } else {
@@ -55,12 +55,12 @@ function parseArgs(argv: string[]): CliArgs {
 }
 
 function parseFormat(value: string | undefined): OutputFormat {
-  if (value === "json" || value === "markdown") return value;
+  if (value === "json" || value === "markdown" || value === "sarif") return value;
   throw new UsageError(`Unsupported format: ${value ?? ""}`);
 }
 
 function usage(stream: NodeJS.WritableStream = process.stderr): void {
-  stream.write("Usage: skill-permission-matrix scan <dir> [--format markdown|json] [--config file] [--out file]\n");
+  stream.write("Usage: skill-permission-matrix scan <dir> [--format markdown|json|sarif] [--config file] [--out file]\n");
 }
 
 main().catch((error: unknown) => {

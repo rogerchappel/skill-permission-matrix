@@ -9,7 +9,6 @@ consumer_dir="$smoke_root/consumer"
 mkdir -p "$package_dir" "$consumer_dir"
 
 pack_manifest="$smoke_root/pack-manifest.json"
-rm -rf dist
 npm pack --json --pack-destination "$package_dir" >"$pack_manifest"
 node --input-type=module - "$pack_manifest" package.json <<'NODE'
   import assert from "node:assert/strict";

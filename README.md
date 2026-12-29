@@ -118,6 +118,12 @@ npm run release:check
 state, installs the resulting tarball into a fresh consumer, and verifies its CLI
 and library import. The package `prepack` lifecycle builds `dist/src`, so `npm pack`
 from a clean checkout produces a usable package without a prior manual build.
+The package manifest's `files` allowlist includes `dist/src` alongside the
+documentation and license files; generated output is therefore in the tarball
+even though `dist/` is not committed to source control. The CLI entry point and
+library export both resolve inside `dist/src`. For a source checkout, run
+`npm run build` before invoking `node dist/src/cli.js` directly; distribution
+packing runs `prepack` automatically.
 
 ## Limitations
 

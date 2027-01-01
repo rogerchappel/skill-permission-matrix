@@ -16,7 +16,9 @@ jobs:
       matrix:
         node-version:
           - 20
+          - 21
           - 22
+          - 23
           - 24
           - 25
     steps:
